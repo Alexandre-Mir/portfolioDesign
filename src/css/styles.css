@@ -1,0 +1,125 @@
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Roboto", sans-serif;
+}
+
+.header__nav {
+  margin: 0 15%;
+	padding: 2em 2em 1em;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.header__brand-img {
+	height: 50px;
+	border-radius: 8px;
+}
+
+.header__nav-list {
+	display: flex;
+}
+
+.header__nav-item {
+	list-style: none;
+	padding: 0 2em;
+	text-align: center;
+}
+
+.header__nav-link {
+	color: #012619;
+	text-decoration: none;
+	font-weight: bold;
+	font-size: 1.2em;
+}
+
+
+.main__intro {
+  background-color: #F2E3D5;
+  padding: 0 15%;
+  display: flex;
+
+}
+
+.main__intro article {
+  width: 50%;
+  padding: 2em;
+}
+
+.main__intro-title {
+	font-size: 2em;
+  margin-bottom: 0.5em;
+	color: #053f30;
+	text-transform: capitalize;
+}
+
+.main__intro-description {
+	font-size: 1.2em;
+	color: #333;
+	text-align: justify;
+}
+
+.main__intro-projects {
+  padding: 2em;
+  width: 50%;
+}
+.main__intro-projects-title {
+	font-size: 2em;
+    margin-bottom: 0.5em;
+
+	color: #053f30;
+	text-align: center;
+	text-transform: capitalize;
+}
+figure {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5em;
+  flex-wrap: wrap;
+}
+
+figcaption {
+  display: block;
+  text-align: center;
+  width: 100%;
+  text-decoration: none;  
+  color: #053f30;
+}
+
+figure img {
+  height: 200px;
+  border-radius: 8px;
+}
+
+.main__intro-projects a {
+  text-decoration: none;
+}
+
+iframe {
+  overflow: hidden;
+  border: none;
+  padding: 5px;
+}
+
+.footer {
+  width: 100%;
+  padding: 0 15%;
+}
+
+.footer__list {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 2em 0;
+  gap: 2em;
+}
+
+.footer__list-item-link {
+  text-decoration: none;
+  color: #053f30;
+  font-weight: bold;
+  font-size: 1.2em;
+}
