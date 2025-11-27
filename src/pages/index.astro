@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+
+import { Briefcase, GraduationCap } from "@lucide/astro";
+
+import { getEntry, render } from "astro:content";
+
+// Load about content
+const aboutEntry = await getEntry("about", "about");
+const { Content: AboutContent } = await render(aboutEntry);
+---
+
+<Layout>
+	<main>
+		<!-- Hero -->
+		<Hero
+			location="Brasília, Brasil"
+			jobTitle="Desenvolvedor Frontend | Designer Gráfico"
+			description="Focado em React, TypeScript e Node.js. Crio soluções web modernas e eficientes, integrando IA para resolver problemas reais de negócio."
+		/>
+		<!-- Sobre -->
+		<About
+			title={aboutEntry.data.title}
+			photo={aboutEntry.data.photo}
+			Content={AboutContent}		
+			/>
+	</main>
+</Layout>
