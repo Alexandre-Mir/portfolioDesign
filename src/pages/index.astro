@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
 
 // import { Briefcase, GraduationCap } from "@lucide/astro";
 
@@ -31,5 +32,8 @@ const { Content: AboutContent } = await render(aboutEntry);
 			photo={aboutEntry.data.photo}
 			Content={AboutContent}		
 			/>
+
+		<!-- Projetos -->
+		 <Projects />
 	</main>
 </Layout>

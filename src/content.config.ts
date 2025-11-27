@@ -1,6 +1,30 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// About collection
+const about = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/about" }),
+  schema: z.object({
+    title: z.string(),
+    photo: z.string().optional(),
+  }),
+});
+
+// Projects collection
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    description: z.string(),
+    image: image(),
+    startDate: z.coerce.date(),
+    endDate: z.coerce.date().optional(),
+    skills: z.array(z.string()),
+    demoLink: z.string().url().optional(),
+    sourceLink: z.string().url().optional(),
+  }),
+});
+
 // Work experience collection
 // const work = defineCollection({
 //   loader: glob({ pattern: "**/*.md", base: "./src/content/work" }),
@@ -27,20 +51,7 @@ import { glob } from 'astro/loaders';
 //   }),
 // });
 
-// Projects collection
-// const projects = defineCollection({
-//   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
-//   schema: ({ image }) => z.object({
-//     title: z.string(),
-//     description: z.string(),
-//     image: image(),
-//     startDate: z.coerce.date(),
-//     endDate: z.coerce.date().optional(),
-//     skills: z.array(z.string()),
-//     demoLink: z.string().url().optional(),
-//     sourceLink: z.string().url().optional(),
-//   }),
-// });
+
 
 // Hackathons collection
 // const hackathons = defineCollection({
@@ -69,20 +80,12 @@ import { glob } from 'astro/loaders';
 //   }),
 // });
 
-// About collection
-const about = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/about" }),
-  schema: z.object({
-    title: z.string(),
-    photo: z.string().optional(),
-  }),
-});
 
 export const collections = {
   about,
+  projects,
   // work,
   // education,
-  // projects,
   // hackathons,
   // blog,
 };
