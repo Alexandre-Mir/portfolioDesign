@@ -79,10 +79,10 @@ const about = defineCollection({
 });
 
 export const collections = {
+  about,
   // work,
   // education,
   // projects,
   // hackathons,
   // blog,
-  about,
 };

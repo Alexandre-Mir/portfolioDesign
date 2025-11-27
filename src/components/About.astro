@@ -1,12 +1,6 @@
 ---
 import { Plus } from "@lucide/astro";
 
-interface Props {
-  title: string;
-  photo?: string;
-  Content: any;
-}
-
 const { title, photo, Content } = Astro.props;
 ---
 
@@ -14,16 +8,13 @@ const { title, photo, Content } = Astro.props;
 	<div class="max-w-4xl mx-auto">
 		<div class="card card-side bg-base-200 shadow-sm">
 			<figure class="shrink-0 w-48 hidden md:block">
-				<img
-					src={photo}
-					alt={title}
-				/>
+				<img src={photo} alt={title} />
 			</figure>
 			<div class="card-body">
 				<h2 class="card-title text-2xl">{title}</h2>
 				<p class="text-lg">
-          <Content />
-        </p>
+					<Content />
+				</p>
 				<div class="card-actions justify-end">
 					<div class="tooltip" data-tip="Mais sobre mim">
 						<a

@@ -3,12 +3,17 @@ import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 
-import { Briefcase, GraduationCap } from "@lucide/astro";
+// import { Briefcase, GraduationCap } from "@lucide/astro";
 
 import { getEntry, render } from "astro:content";
 
 // Load about content
 const aboutEntry = await getEntry("about", "about");
+
+if (!aboutEntry){
+	throw new Error("O conteúdo 'about' não foi encontrado.")
+}
+
 const { Content: AboutContent } = await render(aboutEntry);
 ---
 
@@ -16,8 +21,8 @@ const { Content: AboutContent } = await render(aboutEntry);
 	<main>
 		<!-- Hero -->
 		<Hero
+		jobTitle="Desenvolvedor Frontend | Designer Gráfico"
 			location="Brasília, Brasil"
-			jobTitle="Desenvolvedor Frontend | Designer Gráfico"
 			description="Focado em React, TypeScript e Node.js. Crio soluções web modernas e eficientes, integrando IA para resolver problemas reais de negócio."
 		/>
 		<!-- Sobre -->
